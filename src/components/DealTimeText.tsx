@@ -8,11 +8,15 @@ interface Props {
 }
 
 export default function DealTimeText({ deal }: Props) {
-  if (!deal.start || !deal.end) {
-    return null;
-  }
-
   const action = deal.dineIn ? "Arrive" : "Pick up";
+
+  if (!deal.start || !deal.end) {
+    return (
+      <div className="text-xs font-medium opacity-90">
+        {action} anytime today
+      </div>
+    );
+  }
 
   let text = `${action} anytime today`;
 
